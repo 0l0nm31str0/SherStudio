@@ -29,4 +29,10 @@ app.post("/api/compile", (req, res) => {
   }
 });
 
-app.listen(3001, () => console.log("Solidity compiler backend listening on port 3001"));
+const PORT = process.env.PORT || 3001;
+
+app.get("/", (req, res) => {
+  res.send("Solidity compiler backend is running");
+});
+
+app.listen(PORT, () => console.log(`Solidity compiler backend listening on port ${PORT}`));
